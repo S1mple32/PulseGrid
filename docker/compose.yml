@@ -1,0 +1,43 @@
+# Hearth dashboard + agent
+# Usage:
+#   cp .env.example .env        # fill in your Proxmox details
+#   docker compose up -d --build
+#   open http://<host-ip>:8088
+
+services:
+  hearth:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: hearth-dashboard
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    environment:
+      HEARTH_AGENT_URL: "http://hearth-agent:8787"
+    depends_on:
+      - hearth-agent
+
+  hearth-agent:
+    build:
+      context: ../agent
+      dockerfile: Dockerfile
+    container_name: hearth-agent
+    restart: unless-stopped
+    environment:
+      # ── Proxmox ──────────────────────────────────────────────────────────
+      # Option A — API token (recommended):
+      #   Create in Proxmox UI → Datacenter → Permissions → API Tokens
+      PROXMOX_HOST: "${PROXMOX_HOST}"           # e.g. 10.0.0.20:8006
+      PROXMOX_TOKEN_ID: "${PROXMOX_TOKEN_ID}"   # e.g. hearth@pve!api-token
+      PROXMOX_TOKEN_SECRET: "${PROXMOX_TOKEN_SECRET}"
+      PROXMOX_VERIFY_SSL: "${PROXMOX_VERIFY_SSL:-false}"
+      # Option B — username + password (uncomment and remove token vars above):
+      # PROXMOX_USER: "${PROXMOX_USER:-root@pam}"
+      # PROXMOX_PASSWORD: "${PROXMOX_PASSWORD}"
+    volumes:
+      # Docker socket — lets the agent read container stats and send
+      # start/stop/restart commands to containers on this host.
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8787:8787"

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Hearth — Homelab Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+<style>
+  html, body { margin: 0; padding: 0; background: #0a0b0e; color: #e7e9ee; font-family: 'Inter', system-ui, sans-serif; }
+  body { min-height: 100vh; }
+  #root { min-height: 100vh; }
+  *::selection { background: rgba(96, 165, 250, 0.35); }
+  /* Custom scrollbar (dark themes) */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="v2-styles.jsx"></script>
+<script type="text/babel" src="v2-components.jsx"></script>
+<script type="text/babel" src="v2-drawer.jsx"></script>
+<script type="text/babel" src="v2-editor.jsx"></script>
+<script type="text/babel" src="v2-host-editor.jsx"></script>
+<script type="text/babel" src="v2-menubar.jsx"></script>
+<script type="text/babel" src="v2-widgets.jsx"></script>
+<script type="text/babel" src="v2-widget-picker.jsx"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="v2-app.jsx"></script>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#3b82f6" />
+        <stop offset="100%" stop-color="#a855f7" />
+      </linearGradient>
+    </defs>
+    <rect width="200" height="200" rx="40" fill="url(#bg)" />
+    <g fill="white">
+      <rect x="50" y="50" width="42" height="42" rx="8" />
+      <rect x="108" y="50" width="42" height="42" rx="8" opacity="0.7" />
+      <rect x="50" y="108" width="42" height="42" rx="8" opacity="0.7" />
+      <rect x="108" y="108" width="42" height="42" rx="8" />
+    </g>
+    <circle cx="71" cy="71" r="5" fill="#22c55e" />
+    <circle cx="129" cy="71" r="5" fill="#22c55e" />
+    <circle cx="71" cy="129" r="5" fill="#ef4444" />
+    <circle cx="129" cy="129" r="5" fill="#22c55e" />
+  </svg>
+</template>
+</body>
+</html>

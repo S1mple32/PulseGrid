@@ -1,0 +1,42 @@
+server {
+  listen       ${NGINX_PORT};
+  server_name  _;
+
+  root   /usr/share/nginx/html;
+  index  "Homelab Dashboard.html";
+
+  # gzip text assets — the JSX bundles are big but compress well.
+  gzip on;
+  gzip_types text/plain text/css text/html application/javascript application/json image/svg+xml;
+  gzip_min_length 1024;
+
+  # The HTML entrypoint should NOT be cached aggressively so updates land
+  # on next refresh; JSX/CSS get a normal 1-day cache.
+  location = / {
+    try_files /"Homelab Dashboard.html" =404;
+    add_header Cache-Control "no-cache";
+  }
+  location ~* \.html$ {
+    add_header Cache-Control "no-cache";
+  }
+  location ~* \.(jsx|js|css|svg|woff2?)$ {
+    add_header Cache-Control "public, max-age=86400";
+  }
+
+  # Forward API calls to the homelab agent. The agent is whatever you run
+  # that exposes /api/hosts, /api/containers, etc. — see README.md for the
+  # JSON contract. CORS is sidestepped because the browser only ever talks
+  # to this nginx.
+  location /api/ {
+    proxy_pass         ${HEARTH_AGENT_URL};
+    proxy_http_version 1.1;
+    proxy_set_header   Host              $host;
+    proxy_set_header   X-Real-IP         $remote_addr;
+    proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+    proxy_set_header   X-Forwarded-Proto $scheme;
+    # WebSocket upgrade — useful if your agent streams live updates.
+    proxy_set_header   Upgrade           $http_upgrade;
+    proxy_set_header   Connection        "upgrade";
+    proxy_read_timeout 86400;
+  }
+}
